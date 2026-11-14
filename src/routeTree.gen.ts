@@ -10,11 +10,17 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
+import { Route as FragaRouteImport } from './routes/fraga'
 import { Route as LobbyRouteImport } from './routes/lobby'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
   path: '/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const FragaRoute = FragaRouteImport.update({
+  id: '/fraga',
+  path: '/fraga',
   getParentRoute: () => rootRouteImport,
 } as any)
 const LobbyRoute = LobbyRouteImport.update({
@@ -25,27 +31,31 @@ const LobbyRoute = LobbyRouteImport.update({
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
+  '/fraga': typeof FragaRoute
   '/lobby': typeof LobbyRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
+  '/fraga': typeof FragaRoute
   '/lobby': typeof LobbyRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
+  '/fraga': typeof FragaRoute
   '/lobby': typeof LobbyRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/' | '/lobby'
+  fullPaths: '/' | '/fraga' | '/lobby'
   fileRoutesByTo: FileRoutesByTo
-  to: '/' | '/lobby'
-  id: '__root__' | '/' | '/lobby'
+  to: '/' | '/fraga' | '/lobby'
+  id: '__root__' | '/' | '/fraga' | '/lobby'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
+  FragaRoute: typeof FragaRoute
   LobbyRoute: typeof LobbyRoute
 }
 
@@ -56,6 +66,13 @@ declare module '@tanstack/react-router' {
       path: '/'
       fullPath: '/'
       preLoaderRoute: typeof IndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/fraga': {
+      id: '/fraga'
+      path: '/fraga'
+      fullPath: '/fraga'
+      preLoaderRoute: typeof FragaRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/lobby': {
@@ -70,6 +87,7 @@ declare module '@tanstack/react-router' {
 
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
+  FragaRoute: FragaRoute,
   LobbyRoute: LobbyRoute,
 }
 export const routeTree = rootRouteImport
