@@ -1,4 +1,4 @@
-import { createFileRoute } from "@tanstack/react-router";
+import { createFileRoute, Link } from "@tanstack/react-router";
 
 export const Route = createFileRoute("/")({
   head: () => ({
@@ -36,9 +36,9 @@ function Index() {
       </p>
 
       <div className="relative mt-12 flex flex-col gap-4">
-        <button type="button" className="h-[68px] rounded-full bg-primary font-display text-base font-semibold uppercase text-primary-foreground shadow-[var(--shadow-glow)] transition active:scale-[0.98]">
+        <Link to="/lobby" className="flex h-[68px] items-center justify-center rounded-full bg-primary font-display text-base font-semibold uppercase text-primary-foreground shadow-[var(--shadow-glow)] transition active:scale-[0.98]">
           Starta ett spel
-        </button>
+        </Link>
         <button type="button" className="h-[68px] rounded-full border-2 border-accent-2 font-display text-base font-semibold uppercase text-accent-2 transition active:scale-[0.98]">
           Gå med i ett spel
         </button>
