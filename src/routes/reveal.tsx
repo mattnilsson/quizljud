@@ -2,7 +2,7 @@ import { createFileRoute, Link } from "@tanstack/react-router";
 
 export const Route = createFileRoute("/reveal")({
   validateSearch: (s: Record<string, unknown>): { svar?: number } => {
-    const n = Number(s.svar);
+    const n = Number(s["svar"]);
     return Number.isInteger(n) && n >= 0 && n <= 3 ? { svar: n } : {};
   },
   head: () => ({
