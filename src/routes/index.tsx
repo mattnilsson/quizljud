@@ -45,9 +45,9 @@ function Index() {
       </div>
 
       <nav className="relative mt-auto flex justify-between pt-12 text-xs font-bold uppercase tracking-[0.15em] text-muted-foreground">
-        <button type="button" className="py-3">Skapa quiz</button>
-        <button type="button" className="py-3">Mina quiz</button>
-        <button type="button" className="py-3">Spelhistorik</button>
+        <button type="button" className="py-3 uppercase">Skapa quiz</button>
+        <button type="button" className="py-3 uppercase">Mina quiz</button>
+        <button type="button" className="py-3 uppercase">Spelhistorik</button>
       </nav>
     </main>
   );
