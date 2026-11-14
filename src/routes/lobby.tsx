@@ -1,4 +1,4 @@
-import { createFileRoute } from "@tanstack/react-router";
+import { createFileRoute, Link } from "@tanstack/react-router";
 
 export const Route = createFileRoute("/lobby")({
   head: () => ({
@@ -63,9 +63,9 @@ function Lobby() {
       </ul>
 
       <div className="relative mt-auto pt-10">
-        <button type="button" className="h-[68px] w-full rounded-full bg-primary font-display text-base font-semibold uppercase text-primary-foreground shadow-[var(--shadow-glow)] active:scale-[0.98]">
+        <Link to="/fraga" className="flex h-[68px] w-full items-center justify-center rounded-full bg-primary font-display text-base font-semibold uppercase text-primary-foreground shadow-[var(--shadow-glow)] active:scale-[0.98]">
           Starta quiz
-        </button>
+        </Link>
         <p className="mt-4 text-center text-sm text-muted-foreground">Du är värd för spelet</p>
       </div>
     </main>
