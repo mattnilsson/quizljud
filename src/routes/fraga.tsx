@@ -1,4 +1,4 @@
-import { createFileRoute } from "@tanstack/react-router";
+import { createFileRoute, useNavigate } from "@tanstack/react-router";
 import { useEffect, useState } from "react";
 
 export const Route = createFileRoute("/fraga")({
@@ -21,6 +21,13 @@ const LETTERS = ["A", "B", "C", "D"];
 function Fraga() {
   const [seconds, setSeconds] = useState(12);
   const [picked, setPicked] = useState<number | null>(null);
+  const navigate = useNavigate();
+
+  useEffect(() => {
+    if (picked === null && seconds > 0) return;
+    const t = setTimeout(() => navigate({ to: "/reveal", search: picked === null ? {} : { svar: picked } }), 1200);
+    return () => clearTimeout(t);
+  }, [picked, seconds, navigate]);
 
   useEffect(() => {
     if (seconds <= 0 || picked !== null) return;
