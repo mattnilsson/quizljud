@@ -12,6 +12,7 @@ import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
 import { Route as FragaRouteImport } from './routes/fraga'
 import { Route as LobbyRouteImport } from './routes/lobby'
+import { Route as RevealRouteImport } from './routes/reveal'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
@@ -28,35 +29,44 @@ const LobbyRoute = LobbyRouteImport.update({
   path: '/lobby',
   getParentRoute: () => rootRouteImport,
 } as any)
+const RevealRoute = RevealRouteImport.update({
+  id: '/reveal',
+  path: '/reveal',
+  getParentRoute: () => rootRouteImport,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/fraga': typeof FragaRoute
   '/lobby': typeof LobbyRoute
+  '/reveal': typeof RevealRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/fraga': typeof FragaRoute
   '/lobby': typeof LobbyRoute
+  '/reveal': typeof RevealRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
   '/fraga': typeof FragaRoute
   '/lobby': typeof LobbyRoute
+  '/reveal': typeof RevealRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/' | '/fraga' | '/lobby'
+  fullPaths: '/' | '/fraga' | '/lobby' | '/reveal'
   fileRoutesByTo: FileRoutesByTo
-  to: '/' | '/fraga' | '/lobby'
-  id: '__root__' | '/' | '/fraga' | '/lobby'
+  to: '/' | '/fraga' | '/lobby' | '/reveal'
+  id: '__root__' | '/' | '/fraga' | '/lobby' | '/reveal'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
   FragaRoute: typeof FragaRoute
   LobbyRoute: typeof LobbyRoute
+  RevealRoute: typeof RevealRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -82,6 +92,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof LobbyRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/reveal': {
+      id: '/reveal'
+      path: '/reveal'
+      fullPath: '/reveal'
+      preLoaderRoute: typeof RevealRouteImport
+      parentRoute: typeof rootRouteImport
+    }
   }
 }
 
@@ -89,6 +106,7 @@ const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
   FragaRoute: FragaRoute,
   LobbyRoute: LobbyRoute,
+  RevealRoute: RevealRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)
