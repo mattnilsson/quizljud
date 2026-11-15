@@ -30,3 +30,4 @@ use the editor.
 <!-- LOVABLE:END -->
 
 - Keep the standings screen as a separate file route with static mockup data until real gameplay is requested; this preserves the visual-only MVP without introducing persistence.
+- Keep final results in a separate static route reached by an explicit standings link, preserving next-question navigation until real quiz progression exists.

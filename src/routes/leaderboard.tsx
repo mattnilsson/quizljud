@@ -56,9 +56,12 @@ function Leaderboard() {
         ))}
       </ol>
 
-      <div className="mt-auto pt-10">
+      <div className="mt-auto grid gap-3 pt-10">
         <Button asChild className="h-[68px] w-full rounded-full font-display text-base font-extrabold uppercase shadow-glow active:scale-[0.98] motion-reduce:transition-none">
           <Link to="/fraga">Nästa fråga</Link>
+        </Button>
+        <Button asChild variant="ghost" className="h-12 font-display text-xs font-semibold uppercase text-accent-2">
+          <Link to="/slutresultat">Visa slutresultat</Link>
         </Button>
       </div>
     </main>
