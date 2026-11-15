@@ -11,6 +11,7 @@
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
 import { Route as FragaRouteImport } from './routes/fraga'
+import { Route as LeaderboardRouteImport } from './routes/leaderboard'
 import { Route as LobbyRouteImport } from './routes/lobby'
 import { Route as RevealRouteImport } from './routes/reveal'
 
@@ -22,6 +23,11 @@ const IndexRoute = IndexRouteImport.update({
 const FragaRoute = FragaRouteImport.update({
   id: '/fraga',
   path: '/fraga',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const LeaderboardRoute = LeaderboardRouteImport.update({
+  id: '/leaderboard',
+  path: '/leaderboard',
   getParentRoute: () => rootRouteImport,
 } as any)
 const LobbyRoute = LobbyRouteImport.update({
@@ -38,12 +44,14 @@ const RevealRoute = RevealRouteImport.update({
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/fraga': typeof FragaRoute
+  '/leaderboard': typeof LeaderboardRoute
   '/lobby': typeof LobbyRoute
   '/reveal': typeof RevealRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/fraga': typeof FragaRoute
+  '/leaderboard': typeof LeaderboardRoute
   '/lobby': typeof LobbyRoute
   '/reveal': typeof RevealRoute
 }
@@ -51,20 +59,22 @@ export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
   '/fraga': typeof FragaRoute
+  '/leaderboard': typeof LeaderboardRoute
   '/lobby': typeof LobbyRoute
   '/reveal': typeof RevealRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/' | '/fraga' | '/lobby' | '/reveal'
+  fullPaths: '/' | '/fraga' | '/leaderboard' | '/lobby' | '/reveal'
   fileRoutesByTo: FileRoutesByTo
-  to: '/' | '/fraga' | '/lobby' | '/reveal'
-  id: '__root__' | '/' | '/fraga' | '/lobby' | '/reveal'
+  to: '/' | '/fraga' | '/leaderboard' | '/lobby' | '/reveal'
+  id: '__root__' | '/' | '/fraga' | '/leaderboard' | '/lobby' | '/reveal'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
   FragaRoute: typeof FragaRoute
+  LeaderboardRoute: typeof LeaderboardRoute
   LobbyRoute: typeof LobbyRoute
   RevealRoute: typeof RevealRoute
 }
@@ -83,6 +93,13 @@ declare module '@tanstack/react-router' {
       path: '/fraga'
       fullPath: '/fraga'
       preLoaderRoute: typeof FragaRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/leaderboard': {
+      id: '/leaderboard'
+      path: '/leaderboard'
+      fullPath: '/leaderboard'
+      preLoaderRoute: typeof LeaderboardRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/lobby': {
@@ -105,6 +122,7 @@ declare module '@tanstack/react-router' {
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
   FragaRoute: FragaRoute,
+  LeaderboardRoute: LeaderboardRoute,
   LobbyRoute: LobbyRoute,
   RevealRoute: RevealRoute,
 }
