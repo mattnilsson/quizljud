@@ -1,6 +1,10 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 
 export const Route = createFileRoute("/lobby")({
+  validateSearch: (search: Record<string, unknown>): { gast?: string } => {
+    const name = typeof search.gast === "string" ? search.gast.trim().slice(0, 40) : "";
+    return name ? { gast: name } : {};
+  },
   head: () => ({
     meta: [
       { title: "Lobby – Vad hör du?" },
@@ -23,6 +27,8 @@ const PLAYERS = [
 ];
 
 function Lobby() {
+  const { gast } = Route.useSearch();
+  const players = gast ? PLAYERS.map((player, index) => index === 1 ? { ...player, name: gast } : player) : PLAYERS;
   return (
     <main className="relative mx-auto flex min-h-[100dvh] max-w-md flex-col overflow-hidden px-6 pb-8 pt-12 font-sans">
       <div aria-hidden className="pointer-events-none absolute -right-32 -top-32 h-96 w-96 rounded-full bg-primary/20 blur-3xl" />
@@ -51,10 +57,11 @@ function Lobby() {
       <div className="mt-4 h-1.5 w-16 rounded-full bg-primary" />
 
       <ul className="relative mt-8 flex flex-col gap-3">
-        {PLAYERS.map((p) => (
-          <li key={p.name} className={`flex items-center gap-4 rounded-3xl bg-secondary p-3 ${p.host ? "border-2 border-primary/50" : ""}`}>
+        {players.map((p, index) => (
+          <li key={index} className={`flex items-center gap-4 rounded-3xl bg-secondary p-3 ${p.host ? "border-2 border-primary/50" : ""}`}>
             <span className={`flex h-11 w-11 items-center justify-center rounded-full font-display font-extrabold ${p.color}`}>{p.name[0]}</span>
-            <span className="flex-1 text-lg font-semibold text-foreground">{p.name}</span>
+            <span className="min-w-0 flex-1 break-words text-lg font-semibold text-foreground">{p.name}</span>
+            {gast && index === 1 && <span className="text-xs font-bold text-accent-2">DU</span>}
             {p.host && (
               <span className="rounded-full bg-primary/20 px-3 py-1 text-xs font-bold uppercase tracking-widest text-primary">👑 Värd</span>
             )}
@@ -64,9 +71,9 @@ function Lobby() {
 
       <div className="relative mt-auto pt-10">
         <Link to="/fraga" className="flex h-[68px] w-full items-center justify-center rounded-full bg-primary font-display text-base font-semibold uppercase text-primary-foreground shadow-[var(--shadow-glow)] active:scale-[0.98]">
-          Starta quiz
+          {gast ? "Fortsätt till frågan" : "Starta quiz"}
         </Link>
-        <p className="mt-4 text-center text-sm text-muted-foreground">Du är värd för spelet</p>
+        <p className="mt-4 text-center text-sm text-muted-foreground">{gast ? "Exempelrum · du är spelare" : "Du är värd för spelet"}</p>
       </div>
     </main>
   );
