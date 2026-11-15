@@ -28,3 +28,5 @@ use the editor.
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
+
+- Keep the standings screen as a separate file route with static mockup data until real gameplay is requested; this preserves the visual-only MVP without introducing persistence.

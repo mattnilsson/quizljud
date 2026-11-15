@@ -59,7 +59,7 @@ function Reveal() {
         <button type="button" className="h-14 rounded-3xl border-2 border-accent-2 font-display font-bold uppercase tracking-wider text-accent-2 active:scale-[0.98]">
           Spela klippet igen
         </button>
-        <Link to="/fraga" className="flex h-16 items-center justify-center rounded-3xl bg-primary font-display text-lg font-extrabold uppercase tracking-wider text-primary-foreground shadow-[var(--shadow-glow)] active:scale-[0.98]">
+        <Link to="/leaderboard" className="flex h-16 items-center justify-center rounded-3xl bg-primary font-display text-lg font-extrabold uppercase tracking-wider text-primary-foreground shadow-[var(--shadow-glow)] active:scale-[0.98]">
           Nästa fråga
         </Link>
       </div>
