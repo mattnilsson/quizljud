@@ -1,4 +1,5 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
+import { Button } from "@/components/ui/button";
 
 export const Route = createFileRoute("/")({
   head: () => ({
@@ -39,9 +40,9 @@ function Index() {
         <Link to="/lobby" className="flex h-[68px] items-center justify-center rounded-full bg-primary font-display text-base font-semibold uppercase text-primary-foreground shadow-[var(--shadow-glow)] transition active:scale-[0.98]">
           Starta ett spel
         </Link>
-        <button type="button" className="h-[68px] rounded-full border-2 border-accent-2 font-display text-base font-semibold uppercase text-accent-2 transition active:scale-[0.98]">
-          Gå med i ett spel
-        </button>
+        <Button asChild variant="outline" className="h-[68px] rounded-full border-2 border-accent-2 bg-transparent font-display text-base font-semibold uppercase text-accent-2 hover:bg-accent-2/10 hover:text-accent-2 active:scale-[0.98]">
+          <Link to="/ga-med">Gå med i ett spel</Link>
+        </Button>
       </div>
 
       <nav className="relative mt-auto flex justify-between pt-12 text-xs font-bold uppercase tracking-[0.15em] text-muted-foreground">
