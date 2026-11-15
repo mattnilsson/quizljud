@@ -14,6 +14,7 @@ import { Route as FragaRouteImport } from './routes/fraga'
 import { Route as LeaderboardRouteImport } from './routes/leaderboard'
 import { Route as LobbyRouteImport } from './routes/lobby'
 import { Route as RevealRouteImport } from './routes/reveal'
+import { Route as SlutresultatRouteImport } from './routes/slutresultat'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
@@ -40,6 +41,11 @@ const RevealRoute = RevealRouteImport.update({
   path: '/reveal',
   getParentRoute: () => rootRouteImport,
 } as any)
+const SlutresultatRoute = SlutresultatRouteImport.update({
+  id: '/slutresultat',
+  path: '/slutresultat',
+  getParentRoute: () => rootRouteImport,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
@@ -47,6 +53,7 @@ export interface FileRoutesByFullPath {
   '/leaderboard': typeof LeaderboardRoute
   '/lobby': typeof LobbyRoute
   '/reveal': typeof RevealRoute
+  '/slutresultat': typeof SlutresultatRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
@@ -54,6 +61,7 @@ export interface FileRoutesByTo {
   '/leaderboard': typeof LeaderboardRoute
   '/lobby': typeof LobbyRoute
   '/reveal': typeof RevealRoute
+  '/slutresultat': typeof SlutresultatRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
@@ -62,13 +70,22 @@ export interface FileRoutesById {
   '/leaderboard': typeof LeaderboardRoute
   '/lobby': typeof LobbyRoute
   '/reveal': typeof RevealRoute
+  '/slutresultat': typeof SlutresultatRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/' | '/fraga' | '/leaderboard' | '/lobby' | '/reveal'
+  fullPaths:
+    '/' | '/fraga' | '/leaderboard' | '/lobby' | '/reveal' | '/slutresultat'
   fileRoutesByTo: FileRoutesByTo
-  to: '/' | '/fraga' | '/leaderboard' | '/lobby' | '/reveal'
-  id: '__root__' | '/' | '/fraga' | '/leaderboard' | '/lobby' | '/reveal'
+  to: '/' | '/fraga' | '/leaderboard' | '/lobby' | '/reveal' | '/slutresultat'
+  id:
+    | '__root__'
+    | '/'
+    | '/fraga'
+    | '/leaderboard'
+    | '/lobby'
+    | '/reveal'
+    | '/slutresultat'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
@@ -77,6 +94,7 @@ export interface RootRouteChildren {
   LeaderboardRoute: typeof LeaderboardRoute
   LobbyRoute: typeof LobbyRoute
   RevealRoute: typeof RevealRoute
+  SlutresultatRoute: typeof SlutresultatRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -116,6 +134,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof RevealRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/slutresultat': {
+      id: '/slutresultat'
+      path: '/slutresultat'
+      fullPath: '/slutresultat'
+      preLoaderRoute: typeof SlutresultatRouteImport
+      parentRoute: typeof rootRouteImport
+    }
   }
 }
 
@@ -125,6 +150,7 @@ const rootRouteChildren: RootRouteChildren = {
   LeaderboardRoute: LeaderboardRoute,
   LobbyRoute: LobbyRoute,
   RevealRoute: RevealRoute,
+  SlutresultatRoute: SlutresultatRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)
