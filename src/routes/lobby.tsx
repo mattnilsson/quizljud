@@ -2,7 +2,7 @@ import { createFileRoute, Link } from "@tanstack/react-router";
 
 export const Route = createFileRoute("/lobby")({
   validateSearch: (search: Record<string, unknown>): { gast?: string } => {
-    const name = typeof search.gast === "string" ? search.gast.trim().slice(0, 40) : "";
+    const name = typeof search["gast"] === "string" ? search["gast"].trim().slice(0, 40) : "";
     return name ? { gast: name } : {};
   },
   head: () => ({
