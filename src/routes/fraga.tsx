@@ -44,6 +44,8 @@ function Fraga({ q }: { q: number }) {
     return () => clearTimeout(t);
   }, [seconds, picked]);
 
+  if (!question) return null;
+
   return (
     <main className="relative mx-auto flex min-h-[100dvh] max-w-md flex-col overflow-hidden px-6 pb-8 pt-12 font-sans">
       <div className="relative flex items-start justify-between">

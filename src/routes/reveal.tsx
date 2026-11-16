@@ -4,7 +4,11 @@ import { QuizAudioButton } from "@/components/quiz-audio-button";
 import { QUESTIONS, getAnswerPoints, readAnswer, readQuestionSearch } from "@/lib/quiz";
 
 export const Route = createFileRoute("/reveal")({
-  validateSearch: (s: Record<string, unknown>): { q: number; svar?: number } => ({ ...readQuestionSearch(s), svar: readAnswer(s) }),
+  validateSearch: (s: Record<string, unknown>): { q: number; svar?: number } => {
+    const question = readQuestionSearch(s);
+    const answer = readAnswer(s);
+    return answer === undefined ? question : { ...question, svar: answer };
+  },
   head: () => ({
     meta: [
       { title: "Rätt svar – Vad hör du?" },
@@ -23,6 +27,7 @@ const LETTERS = ["A", "B", "C", "D"];
 function Reveal() {
   const { q, svar } = Route.useSearch();
   const question = QUESTIONS[q];
+  if (!question) return null;
   const right = svar === question.correct;
   const points = getAnswerPoints(q, svar);
   return (
