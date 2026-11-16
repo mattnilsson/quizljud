@@ -27,3 +27,11 @@ export function getNextQuestion(q: number): number | null {
 export function getAnswerPoints(q: number, answer: number | undefined): number {
   return answer !== undefined && answer === QUESTIONS[q]?.correct ? 100 : 0;
 }
+export function readScore(search: Record<string, unknown>): { ratt: number } {
+  const value = Number(search["ratt"]);
+  return { ratt: Number.isInteger(value) && value >= 0 && value <= QUESTIONS.length ? value : 0 };
+}
+
+export function readQuestionScoreSearch(search: Record<string, unknown>): { q: number; ratt: number } {
+  return { ...readQuestionSearch(search), ...readScore(search) };
+}

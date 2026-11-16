@@ -2,10 +2,10 @@ import { createFileRoute, useNavigate } from "@tanstack/react-router";
 import { useEffect, useState } from "react";
 import { Button } from "@/components/ui/button";
 import { QuizAudioButton } from "@/components/quiz-audio-button";
-import { QUESTIONS, QUESTION_SECONDS, readQuestionSearch } from "@/lib/quiz";
+import { QUESTIONS, QUESTION_SECONDS, readQuestionScoreSearch } from "@/lib/quiz";
 
 export const Route = createFileRoute("/fraga")({
-  validateSearch: readQuestionSearch,
+  validateSearch: readQuestionScoreSearch,
   head: () => ({
     meta: [
       { title: "Fråga – Vad hör du?" },
@@ -22,11 +22,11 @@ export const Route = createFileRoute("/fraga")({
 const LETTERS = ["A", "B", "C", "D"];
 
 function QuestionPage() {
-  const { q } = Route.useSearch();
-  return <Fraga key={q} q={q} />;
+  const { q, ratt } = Route.useSearch();
+  return <Fraga key={q} q={q} ratt={ratt} />;
 }
 
-function Fraga({ q }: { q: number }) {
+function Fraga({ q, ratt }: { q: number; ratt: number }) {
   const question = QUESTIONS[q];
   const [seconds, setSeconds] = useState(QUESTION_SECONDS);
   const [picked, setPicked] = useState<number | null>(null);
@@ -34,9 +34,9 @@ function Fraga({ q }: { q: number }) {
 
   useEffect(() => {
     if (picked === null && seconds > 0) return;
-    const t = setTimeout(() => navigate({ to: "/reveal", search: picked === null ? { q } : { q, svar: picked } }), 1200);
+    const t = setTimeout(() => navigate({ to: "/reveal", search: picked === null ? { q, ratt } : { q, ratt, svar: picked } }), 1200);
     return () => clearTimeout(t);
-  }, [picked, seconds, navigate, q]);
+  }, [picked, seconds, navigate, q, ratt]);
 
   useEffect(() => {
     if (seconds <= 0 || picked !== null) return;

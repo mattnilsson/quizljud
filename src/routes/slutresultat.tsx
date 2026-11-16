@@ -1,7 +1,9 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { Button } from "@/components/ui/button";
+import { QUESTIONS, readScore } from "@/lib/quiz";
 
 export const Route = createFileRoute("/slutresultat")({
+  validateSearch: readScore,
   head: () => ({
     meta: [
       { title: "Slutresultat – Vad hör du?" },
@@ -23,6 +25,7 @@ const PLAYERS = [
 ];
 
 function Slutresultat() {
+  const { ratt } = Route.useSearch();
   return (
     <main className="mx-auto flex min-h-[100dvh] max-w-md flex-col px-5 pb-8 pt-9 font-sans sm:px-6 sm:pt-12">
       <p className="mb-4 text-center text-sm text-muted-foreground">Exempelresultat</p>
@@ -49,8 +52,8 @@ function Slutresultat() {
 
       <dl aria-label="Exempelstatistik" className="my-6 grid grid-cols-3 gap-2 border-y border-border py-4">
         <div>
-          <dt className="text-xs text-muted-foreground">Antal rätt</dt>
-          <dd className="mt-2 font-display text-lg font-extrabold">7 <span className="text-[10px] text-muted-foreground">av 10</span></dd>
+          <dt className="text-xs text-muted-foreground">Dina rätt</dt>
+          <dd className="mt-2 font-display text-lg font-extrabold">{ratt} <span className="text-[10px] text-muted-foreground">av {QUESTIONS.length}</span></dd>
         </div>
         <div>
           <dt className="text-xs text-muted-foreground">Totalpoäng</dt>
