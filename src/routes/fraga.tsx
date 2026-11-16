@@ -1,7 +1,11 @@
 import { createFileRoute, useNavigate } from "@tanstack/react-router";
 import { useEffect, useState } from "react";
+import { Button } from "@/components/ui/button";
+import { QuizAudioButton } from "@/components/quiz-audio-button";
+import { QUESTIONS, QUESTION_SECONDS, readQuestionSearch } from "@/lib/quiz";
 
 export const Route = createFileRoute("/fraga")({
+  validateSearch: readQuestionSearch,
   head: () => ({
     meta: [
       { title: "Fråga – Vad hör du?" },
@@ -12,22 +16,27 @@ export const Route = createFileRoute("/fraga")({
       { name: "twitter:card", content: "summary" },
     ],
   }),
-  component: Fraga,
+  component: QuestionPage,
 });
 
-const ANSWERS = ["Koltrast", "Skata", "Näktergal", "Korp"];
 const LETTERS = ["A", "B", "C", "D"];
 
-function Fraga() {
-  const [seconds, setSeconds] = useState(12);
+function QuestionPage() {
+  const { q } = Route.useSearch();
+  return <Fraga key={q} q={q} />;
+}
+
+function Fraga({ q }: { q: number }) {
+  const question = QUESTIONS[q];
+  const [seconds, setSeconds] = useState(QUESTION_SECONDS);
   const [picked, setPicked] = useState<number | null>(null);
   const navigate = useNavigate();
 
   useEffect(() => {
     if (picked === null && seconds > 0) return;
-    const t = setTimeout(() => navigate({ to: "/reveal", search: picked === null ? {} : { svar: picked } }), 1200);
+    const t = setTimeout(() => navigate({ to: "/reveal", search: picked === null ? { q } : { q, svar: picked } }), 1200);
     return () => clearTimeout(t);
-  }, [picked, seconds, navigate]);
+  }, [picked, seconds, navigate, q]);
 
   useEffect(() => {
     if (seconds <= 0 || picked !== null) return;
@@ -35,15 +44,15 @@ function Fraga() {
     return () => clearTimeout(t);
   }, [seconds, picked]);
 
+  if (!question) return null;
+
   return (
     <main className="relative mx-auto flex min-h-[100dvh] max-w-md flex-col overflow-hidden px-6 pb-8 pt-12 font-sans">
-      <div aria-hidden className="pointer-events-none absolute -right-32 -top-32 h-96 w-96 rounded-full bg-primary/20 blur-3xl" />
-
       <div className="relative flex items-start justify-between">
         <div>
           <span className="text-sm font-bold uppercase tracking-[0.3em] text-muted-foreground">Fråga</span>
           <p className="font-display text-4xl font-extrabold text-foreground">
-            3 <span className="text-base text-muted-foreground">AV 10</span>
+            {q + 1} <span className="text-base text-muted-foreground">AV {QUESTIONS.length}</span>
           </p>
         </div>
         <div className="flex h-16 w-16 items-center justify-center rounded-full border-4 border-accent-2 font-display text-2xl font-extrabold text-accent-2" aria-label={`${seconds} sekunder kvar`}>
@@ -51,29 +60,27 @@ function Fraga() {
         </div>
       </div>
 
-      <button type="button" className="relative mx-auto mt-10 flex h-40 w-40 flex-col items-center justify-center gap-2 rounded-full bg-primary text-primary-foreground shadow-[var(--shadow-glow)] active:scale-[0.97]">
-        <svg viewBox="0 0 24 24" className="h-12 w-12" fill="currentColor" aria-hidden><path d="M8 5v14l11-7z" /></svg>
-        <span className="font-display text-sm font-semibold uppercase tracking-widest">Lyssna</span>
-      </button>
+      <QuizAudioButton sound={question.sound} large />
 
       <ul className="relative mt-10 grid grid-cols-1 gap-3">
-        {ANSWERS.map((a, i) => (
+        {question.answers.map((a, i) => (
           <li key={a}>
-            <button
+            <Button
               type="button"
               onClick={() => setPicked(i)}
-              disabled={seconds <= 0}
-              className={`flex w-full items-center gap-4 rounded-3xl p-3 text-left transition active:scale-[0.98] ${picked === i ? "bg-primary text-primary-foreground" : "bg-secondary text-foreground"}`}
+              disabled={seconds <= 0 || picked !== null}
+              aria-pressed={picked === i}
+              className={`flex h-auto min-h-[68px] w-full justify-start gap-4 whitespace-normal rounded-3xl p-3 text-left transition active:scale-[0.98] disabled:opacity-100 ${picked === i ? "bg-primary text-primary-foreground" : "bg-secondary text-foreground hover:bg-secondary/80"}`}
             >
-              <span className={`flex h-11 w-11 items-center justify-center rounded-2xl font-display font-extrabold ${picked === i ? "bg-primary-foreground/20" : "bg-background/50 text-accent-2"}`}>{LETTERS[i]}</span>
-              <span className="text-lg font-semibold">{a}</span>
-            </button>
+              <span className={`flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl font-display font-extrabold ${picked === i ? "bg-primary-foreground/20" : "bg-background/50 text-accent-2"}`}>{LETTERS[i]}</span>
+              <span className="min-w-0 break-words text-lg font-semibold">{a}</span>
+            </Button>
           </li>
         ))}
       </ul>
 
       <p className="relative mt-auto pt-8 text-center text-sm text-muted-foreground">
-        {seconds <= 0 && picked === null ? "Tiden är ute!" : "Tryck på play för att höra klippet"}
+        {seconds <= 0 && picked === null ? "Tiden är ute!" : picked !== null ? "Svar låst" : "Vad hör du?"}
       </p>
     </main>
   );

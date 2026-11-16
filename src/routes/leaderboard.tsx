@@ -1,13 +1,15 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { Button } from "@/components/ui/button";
+import { QUESTIONS, getNextQuestion, readQuestionSearch } from "@/lib/quiz";
 
 export const Route = createFileRoute("/leaderboard")({
+  validateSearch: readQuestionSearch,
   head: () => ({
     meta: [
       { title: "Ställningen – Vad hör du?" },
       { name: "description", content: "Se spelarnas placeringar och poäng efter frågan i Vad hör du?." },
       { property: "og:title", content: "Ställningen – Vad hör du?" },
-      { property: "og:description", content: "Spelarnas placeringar och poäng efter fråga 3." },
+      { property: "og:description", content: "Spelarnas exempelplaceringar och poäng i Vad hör du?." },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary" },
     ],
@@ -23,17 +25,21 @@ const PLAYERS = [
 ];
 
 function Leaderboard() {
+  const { q } = Route.useSearch();
+  const next = getNextQuestion(q);
+  const widths = ["w-1/4", "w-1/2", "w-3/4", "w-full"];
   return (
     <main className="mx-auto flex min-h-[100dvh] max-w-md flex-col px-5 pb-8 pt-9 font-sans sm:px-6 sm:pt-12">
-      <p className="text-sm font-bold uppercase tracking-[0.15em] text-accent-2">Fråga 3 av 10</p>
-      <div role="progressbar" aria-label="Quizets framsteg" aria-valuemin={0} aria-valuemax={10} aria-valuenow={3} className="mt-4 h-1.5 overflow-hidden rounded-full bg-secondary">
-        <div className="h-full w-[30%] rounded-full bg-accent-2" />
+      <p className="text-sm font-bold uppercase tracking-[0.15em] text-accent-2">Fråga {q + 1} av {QUESTIONS.length}</p>
+      <div role="progressbar" aria-label="Quizets framsteg" aria-valuemin={0} aria-valuemax={QUESTIONS.length} aria-valuenow={q + 1} className="mt-4 h-1.5 overflow-hidden rounded-full bg-secondary">
+        <div className={`h-full rounded-full bg-accent-2 ${widths[q]}`} />
       </div>
 
       <h1 className="mt-8 flex items-center gap-2 font-display text-xl font-extrabold uppercase text-foreground sm:text-2xl">
         <span aria-hidden="true">🏆</span> Ställningen
       </h1>
       <div className="mt-4 h-1.5 w-12 rounded-full bg-primary" />
+      <p className="mt-4 text-sm text-muted-foreground">Exempelpoäng</p>
 
       <ol aria-label="Spelarnas ställning" className="mt-8 grid gap-3">
         {PLAYERS.map((player, index) => (
@@ -58,10 +64,7 @@ function Leaderboard() {
 
       <div className="mt-auto grid gap-3 pt-10">
         <Button asChild className="h-[68px] w-full rounded-full font-display text-base font-extrabold uppercase shadow-glow active:scale-[0.98] motion-reduce:transition-none">
-          <Link to="/fraga">Nästa fråga</Link>
-        </Button>
-        <Button asChild variant="ghost" className="h-12 font-display text-xs font-semibold uppercase text-accent-2">
-          <Link to="/slutresultat">Visa slutresultat</Link>
+          {next === null ? <Link to="/slutresultat">Visa slutresultat</Link> : <Link to="/fraga" search={{ q: next }}>Nästa fråga</Link>}
         </Button>
       </div>
     </main>

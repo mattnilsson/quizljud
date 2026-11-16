@@ -1,4 +1,5 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
+import { Button } from "@/components/ui/button";
 
 export const Route = createFileRoute("/lobby")({
   validateSearch: (search: Record<string, unknown>): { gast?: string } => {
@@ -70,9 +71,9 @@ function Lobby() {
       </ul>
 
       <div className="relative mt-auto pt-10">
-        <Link to="/fraga" className="flex h-[68px] w-full items-center justify-center rounded-full bg-primary font-display text-base font-semibold uppercase text-primary-foreground shadow-[var(--shadow-glow)] active:scale-[0.98]">
-          {gast ? "Fortsätt till frågan" : "Starta quiz"}
-        </Link>
+        <Button asChild className="h-[68px] w-full rounded-full font-display text-base font-semibold uppercase shadow-glow active:scale-[0.98]">
+          <Link to="/fraga" search={{ q: 0 }}>{gast ? "Fortsätt till frågan" : "Starta quiz"}</Link>
+        </Button>
         <p className="mt-4 text-center text-sm text-muted-foreground">{gast ? "Exempelrum · du är spelare" : "Du är värd för spelet"}</p>
       </div>
     </main>
