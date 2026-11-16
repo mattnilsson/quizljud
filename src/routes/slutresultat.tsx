@@ -25,6 +25,7 @@ const PLAYERS = [
 function Slutresultat() {
   return (
     <main className="mx-auto flex min-h-[100dvh] max-w-md flex-col px-5 pb-8 pt-9 font-sans sm:px-6 sm:pt-12">
+      <p className="mb-4 text-center text-sm text-muted-foreground">Exempelresultat</p>
       <p className="text-center font-display text-xs font-semibold uppercase tracking-[0.15em] text-muted-foreground"><span aria-hidden="true">🏆</span> Vinnaren är...</p>
       <section aria-labelledby="winner" className="py-8 text-center">
         <span aria-hidden="true" className="mx-auto flex h-16 w-16 items-center justify-center rounded-full bg-player-anna font-display text-3xl font-extrabold text-background">A</span>
