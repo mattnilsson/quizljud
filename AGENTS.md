@@ -29,6 +29,8 @@ use the editor.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
 
-- Keep the standings screen as a separate file route with static mockup data until real gameplay is requested; this preserves the visual-only MVP without introducing persistence.
-- Keep final results in a separate static route reached by an explicit standings link, preserving next-question navigation until real quiz progression exists.
+- Keep standings and final totals as static examples until cumulative scoring is requested; local question progression must not imply multiplayer or real rankings.
+- Keep final results in a separate route reached after the last local question through standings; this preserves the existing screen flow.
 - Join-game validation lives in a browser-safe helper; the join page only opens the example lobby and passes the display name through optional search state, without implying multiplayer or persisting personal data.
+- Keep the local question bank and progression in a browser-safe helper, with question indices in validated route search state; no persistence is needed for the local quiz.
+- Synthesize quiz sounds with Web Audio only after a user gesture and close audio on stop or unmount; this avoids external media dependencies and background playback.
