@@ -72,7 +72,7 @@ function Lobby() {
 
       <div className="relative mt-auto pt-10">
         <Button asChild className="h-[68px] w-full rounded-full font-display text-base font-semibold uppercase shadow-glow active:scale-[0.98]">
-          <Link to="/fraga" search={{ q: 0 }}>{gast ? "Fortsätt till frågan" : "Starta quiz"}</Link>
+          <Link to="/fraga" search={{ q: 0, ratt: 0 }}>{gast ? "Fortsätt till frågan" : "Starta quiz"}</Link>
         </Button>
         <p className="mt-4 text-center text-sm text-muted-foreground">{gast ? "Exempelrum · du är spelare" : "Du är värd för spelet"}</p>
       </div>
