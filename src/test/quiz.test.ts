@@ -32,3 +32,11 @@ describe("Local sound quiz", () => {
     expect(readAnswer({ svar: "0" })).toBe(0);
   });
 });
+import { readScore as readScoreRule } from "@/lib/quiz";
+describe("antal rätt", () => {
+  it("läser giltigt antal rätt", () => expect(readScoreRule({ ratt: "3" })).toEqual({ ratt: 3 }));
+  it("ogiltigt eller för högt antal blir 0", () => {
+    expect(readScoreRule({ ratt: "9" })).toEqual({ ratt: 0 });
+    expect(readScoreRule({ ratt: "x" })).toEqual({ ratt: 0 });
+  });
+});

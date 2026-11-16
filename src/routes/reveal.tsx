@@ -1,11 +1,11 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { Button } from "@/components/ui/button";
 import { QuizAudioButton } from "@/components/quiz-audio-button";
-import { QUESTIONS, getAnswerPoints, readAnswer, readQuestionSearch } from "@/lib/quiz";
+import { QUESTIONS, getAnswerPoints, readAnswer, readQuestionScoreSearch } from "@/lib/quiz";
 
 export const Route = createFileRoute("/reveal")({
-  validateSearch: (s: Record<string, unknown>): { q: number; svar?: number } => {
-    const question = readQuestionSearch(s);
+  validateSearch: (s: Record<string, unknown>): { q: number; ratt: number; svar?: number } => {
+    const question = readQuestionScoreSearch(s);
     const answer = readAnswer(s);
     return answer === undefined ? question : { ...question, svar: answer };
   },
@@ -25,7 +25,7 @@ export const Route = createFileRoute("/reveal")({
 const LETTERS = ["A", "B", "C", "D"];
 
 function Reveal() {
-  const { q, svar } = Route.useSearch();
+  const { q, ratt, svar } = Route.useSearch();
   const question = QUESTIONS[q];
   if (!question) return null;
   const right = svar === question.correct;
@@ -63,7 +63,7 @@ function Reveal() {
       <div className="relative mt-auto grid gap-3 pt-8">
         <QuizAudioButton key={q} sound={question.sound} />
         <Button asChild className="h-16 rounded-3xl font-display text-base font-extrabold uppercase shadow-glow active:scale-[0.98]">
-          <Link to="/leaderboard" search={{ q }}>Visa ställningen</Link>
+          <Link to="/leaderboard" search={{ q, ratt: ratt + (right ? 1 : 0) }}>Visa ställningen</Link>
         </Button>
       </div>
     </main>

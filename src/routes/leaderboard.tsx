@@ -1,9 +1,9 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { Button } from "@/components/ui/button";
-import { QUESTIONS, getNextQuestion, readQuestionSearch } from "@/lib/quiz";
+import { QUESTIONS, getNextQuestion, readQuestionScoreSearch } from "@/lib/quiz";
 
 export const Route = createFileRoute("/leaderboard")({
-  validateSearch: readQuestionSearch,
+  validateSearch: readQuestionScoreSearch,
   head: () => ({
     meta: [
       { title: "Ställningen – Vad hör du?" },
@@ -25,7 +25,7 @@ const PLAYERS = [
 ];
 
 function Leaderboard() {
-  const { q } = Route.useSearch();
+  const { q, ratt } = Route.useSearch();
   const next = getNextQuestion(q);
   const widths = ["w-1/4", "w-1/2", "w-3/4", "w-full"];
   return (
@@ -64,7 +64,7 @@ function Leaderboard() {
 
       <div className="mt-auto grid gap-3 pt-10">
         <Button asChild className="h-[68px] w-full rounded-full font-display text-base font-extrabold uppercase shadow-glow active:scale-[0.98] motion-reduce:transition-none">
-          {next === null ? <Link to="/slutresultat">Visa slutresultat</Link> : <Link to="/fraga" search={{ q: next }}>Nästa fråga</Link>}
+          {next === null ? <Link to="/slutresultat" search={{ ratt }}>Visa slutresultat</Link> : <Link to="/fraga" search={{ q: next, ratt }}>Nästa fråga</Link>}
         </Button>
       </div>
     </main>
