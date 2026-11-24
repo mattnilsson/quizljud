@@ -1,4 +1,5 @@
-import { createFileRoute, Link } from "@tanstack/react-router";
+import { createFileRoute, useNavigate } from "@tanstack/react-router";
+import { newGame } from "@/lib/quiz";
 import { Button } from "@/components/ui/button";
 
 export const Route = createFileRoute("/lobby")({
@@ -29,6 +30,7 @@ const PLAYERS = [
 
 function Lobby() {
   const { gast } = Route.useSearch();
+  const navigate = useNavigate();
   const players = gast ? PLAYERS.map((player, index) => index === 1 ? { ...player, name: gast } : player) : PLAYERS;
   return (
     <main className="relative mx-auto flex min-h-[100dvh] max-w-md flex-col overflow-hidden px-6 pb-8 pt-12 font-sans">
@@ -71,8 +73,8 @@ function Lobby() {
       </ul>
 
       <div className="relative mt-auto pt-10">
-        <Button asChild className="h-[68px] w-full rounded-full font-display text-base font-semibold uppercase shadow-glow active:scale-[0.98]">
-          <Link to="/fraga" search={{ q: 0, ratt: 0 }}>{gast ? "Fortsätt till frågan" : "Starta quiz"}</Link>
+        <Button type="button" onClick={() => navigate({ to: "/fraga", search: { spel: newGame(), q: 0, ratt: 0, poang: 0, tid: 0 } })} className="h-[68px] w-full rounded-full font-display text-base font-semibold uppercase shadow-glow active:scale-[0.98]">
+          {gast ? "Fortsätt till frågan" : "Starta quiz"}
         </Button>
         <p className="mt-4 text-center text-sm text-muted-foreground">{gast ? "Exempelrum · du är spelare" : "Du är värd för spelet"}</p>
       </div>

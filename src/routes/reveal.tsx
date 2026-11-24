@@ -1,13 +1,13 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { Button } from "@/components/ui/button";
 import { QuizAudioButton } from "@/components/quiz-audio-button";
-import { QUESTIONS, getAnswerPoints, readAnswer, readQuestionScoreSearch } from "@/lib/quiz";
+import { GAME_LENGTH, getAnswerPoints, getQuestion, readAnswer, readAnswerMs, readGameSearch, type GameSearch } from "@/lib/quiz";
 
 export const Route = createFileRoute("/reveal")({
-  validateSearch: (s: Record<string, unknown>): { q: number; ratt: number; svar?: number } => {
-    const question = readQuestionScoreSearch(s);
+  validateSearch: (s: Record<string, unknown>): GameSearch & { ms: number; svar?: number } => {
+    const game = { ...readGameSearch(s), ms: readAnswerMs(s) };
     const answer = readAnswer(s);
-    return answer === undefined ? question : { ...question, svar: answer };
+    return answer === undefined ? game : { ...game, svar: answer };
   },
   head: () => ({
     meta: [
@@ -25,18 +25,18 @@ export const Route = createFileRoute("/reveal")({
 const LETTERS = ["A", "B", "C", "D"];
 
 function Reveal() {
-  const { q, ratt, svar } = Route.useSearch();
-  const question = QUESTIONS[q];
+  const { spel, q, ratt, poang, tid, svar, ms } = Route.useSearch();
+  const question = getQuestion(spel, q);
   if (!question) return null;
   const right = svar === question.correct;
-  const points = getAnswerPoints(q, svar);
+  const points = getAnswerPoints(question, svar, ms);
   return (
     <main className="relative mx-auto flex min-h-[100dvh] max-w-md flex-col overflow-hidden px-6 pb-8 pt-12 font-sans">
-      <span className="relative text-sm font-bold uppercase tracking-[0.3em] text-muted-foreground">Fråga {q + 1} av {QUESTIONS.length}</span>
+      <span className="relative text-sm font-bold uppercase tracking-[0.3em] text-muted-foreground">Fråga {q + 1} av {GAME_LENGTH}</span>
       <h1 className={`relative mt-2 font-display text-4xl font-extrabold sm:text-5xl ${right ? "text-accent-2" : "text-primary"}`}>
         {right ? "RÄTT!" : "TYVÄRR!"}
       </h1>
-      <p className="relative mt-4 text-muted-foreground">Rätt svar var</p>
+      <p className="relative mt-4 text-muted-foreground">{svar === undefined ? "Tiden tog slut. " : `Du svarade på ${(ms / 1000).toFixed(1).replace(".", ",")} s. `}Rätt svar var</p>
       <p className="relative break-words font-display text-2xl font-extrabold text-accent-2">{question.answers[question.correct]}</p>
 
       <ul className="relative mt-8 grid gap-3">
@@ -63,7 +63,7 @@ function Reveal() {
       <div className="relative mt-auto grid gap-3 pt-8">
         <QuizAudioButton key={q} sound={question.sound} />
         <Button asChild className="h-16 rounded-3xl font-display text-base font-extrabold uppercase shadow-glow active:scale-[0.98]">
-          <Link to="/leaderboard" search={{ q, ratt: ratt + (right ? 1 : 0) }}>Visa ställningen</Link>
+          <Link to="/leaderboard" search={{ spel, q, ratt: ratt + (right ? 1 : 0), poang: poang + points, tid: tid + ms, senast: points }}>Visa ställningen</Link>
         </Button>
       </div>
     </main>

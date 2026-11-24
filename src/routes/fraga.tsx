@@ -1,11 +1,12 @@
 import { createFileRoute, useNavigate } from "@tanstack/react-router";
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { Button } from "@/components/ui/button";
 import { QuizAudioButton } from "@/components/quiz-audio-button";
-import { QUESTIONS, QUESTION_SECONDS, readQuestionScoreSearch } from "@/lib/quiz";
+import { GAME_LENGTH, QUESTION_SECONDS, getQuestion, readGameSearch, type GameSearch } from "@/lib/quiz";
+import { playQuizSound } from "@/lib/quiz-audio";
 
 export const Route = createFileRoute("/fraga")({
-  validateSearch: readQuestionScoreSearch,
+  validateSearch: readGameSearch,
   head: () => ({
     meta: [
       { title: "Fråga – Vad hör du?" },
@@ -22,21 +23,24 @@ export const Route = createFileRoute("/fraga")({
 const LETTERS = ["A", "B", "C", "D"];
 
 function QuestionPage() {
-  const { q, ratt } = Route.useSearch();
-  return <Fraga key={q} q={q} ratt={ratt} />;
+  const game = Route.useSearch();
+  return <Fraga key={`${game.spel}-${game.q}`} game={game} />;
 }
 
-function Fraga({ q, ratt }: { q: number; ratt: number }) {
-  const question = QUESTIONS[q];
+function Fraga({ game }: { game: GameSearch }) {
+  const { spel, q } = game;
+  const question = getQuestion(spel, q);
+  const startedAt = useRef(Date.now());
+  const answerMs = useRef(QUESTION_SECONDS * 1000);
   const [seconds, setSeconds] = useState(QUESTION_SECONDS);
   const [picked, setPicked] = useState<number | null>(null);
   const navigate = useNavigate();
 
   useEffect(() => {
     if (picked === null && seconds > 0) return;
-    const t = setTimeout(() => navigate({ to: "/reveal", search: picked === null ? { q, ratt } : { q, ratt, svar: picked } }), 1200);
+    const t = setTimeout(() => navigate({ to: "/reveal", search: picked === null ? { ...game, ms: answerMs.current } : { ...game, svar: picked, ms: answerMs.current } }), 1200);
     return () => clearTimeout(t);
-  }, [picked, seconds, navigate, q, ratt]);
+  }, [picked, seconds, navigate, game]);
 
   useEffect(() => {
     if (seconds <= 0 || picked !== null) return;
@@ -52,7 +56,7 @@ function Fraga({ q, ratt }: { q: number; ratt: number }) {
         <div>
           <span className="text-sm font-bold uppercase tracking-[0.3em] text-muted-foreground">Fråga</span>
           <p className="font-display text-4xl font-extrabold text-foreground">
-            {q + 1} <span className="text-base text-muted-foreground">AV {QUESTIONS.length}</span>
+            {q + 1} <span className="text-base text-muted-foreground">AV {GAME_LENGTH}</span>
           </p>
         </div>
         <div className="flex h-16 w-16 items-center justify-center rounded-full border-4 border-accent-2 font-display text-2xl font-extrabold text-accent-2" aria-label={`${seconds} sekunder kvar`}>
@@ -67,7 +71,11 @@ function Fraga({ q, ratt }: { q: number; ratt: number }) {
           <li key={a}>
             <Button
               type="button"
-              onClick={() => setPicked(i)}
+              onClick={() => {
+                answerMs.current = Math.min(Date.now() - startedAt.current, QUESTION_SECONDS * 1000);
+                setPicked(i);
+                void playQuizSound(i === question.correct ? "correct" : "wrong").catch(() => {});
+              }}
               disabled={seconds <= 0 || picked !== null}
               aria-pressed={picked === i}
               className={`flex h-auto min-h-[68px] w-full justify-start gap-4 whitespace-normal rounded-3xl p-3 text-left transition active:scale-[0.98] disabled:opacity-100 ${picked === i ? "bg-primary text-primary-foreground" : "bg-secondary text-foreground hover:bg-secondary/80"}`}
