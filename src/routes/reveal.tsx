@@ -1,7 +1,7 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { Button } from "@/components/ui/button";
 import { QuizAudioButton } from "@/components/quiz-audio-button";
-import { GAME_LENGTH, getAnswerPoints, getQuestion, readAnswer, readAnswerMs, readGameSearch, type GameSearch } from "@/lib/quiz";
+import { GAME_LENGTH, getAnswerPoints, getNextQuestion, getQuestion, readAnswer, readAnswerMs, readGameSearch, type GameSearch } from "@/lib/quiz";
 
 export const Route = createFileRoute("/reveal")({
   validateSearch: (s: Record<string, unknown>): GameSearch & { ms: number; svar?: number } => {
@@ -30,6 +30,8 @@ function Reveal() {
   if (!question) return null;
   const right = svar === question.correct;
   const points = getAnswerPoints(question, svar, ms);
+  const next = getNextQuestion(q);
+  const updated = { spel, q, ratt: ratt + (right ? 1 : 0), poang: poang + points, tid: tid + ms };
   return (
     <main className="relative mx-auto flex min-h-[100dvh] max-w-md flex-col overflow-hidden px-6 pb-8 pt-12 font-sans">
       <span className="relative text-sm font-bold uppercase tracking-[0.3em] text-muted-foreground">Fråga {q + 1} av {GAME_LENGTH}</span>
@@ -63,7 +65,10 @@ function Reveal() {
       <div className="relative mt-auto grid gap-3 pt-8">
         <QuizAudioButton key={q} sound={question.sound} />
         <Button asChild className="h-16 rounded-3xl font-display text-base font-extrabold uppercase shadow-glow active:scale-[0.98]">
-          <Link to="/leaderboard" search={{ spel, q, ratt: ratt + (right ? 1 : 0), poang: poang + points, tid: tid + ms, senast: points }}>Visa ställningen</Link>
+          {next === null ? <Link to="/slutresultat" search={{ spel, ratt: updated.ratt, poang: updated.poang, tid: updated.tid }}>Visa slutresultat</Link> : <Link to="/fraga" search={{ ...updated, q: next }}>Nästa fråga</Link>}
+        </Button>
+        <Button asChild variant="ghost" className="h-12 font-display text-sm font-semibold text-accent-2">
+          <Link to="/leaderboard" search={{ ...updated, senast: points }}>Visa ställningen</Link>
         </Button>
       </div>
     </main>

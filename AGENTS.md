@@ -29,8 +29,11 @@ use the editor.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
 
-- Keep final results in a separate route reached after the last local question through standings; this preserves the existing screen flow.
+- Keep final results in a separate route reachable directly from the last reveal or via optional standings; this avoids forcing standings between questions.
 - Join-game validation lives in a browser-safe helper; the join page only opens the example lobby and passes the display name through optional search state, without implying multiplayer or persisting personal data.
 - Keep the local question bank and progression in a browser-safe helper, with question indices in validated route search state; no persistence is needed for the local quiz.
 - Synthesize quiz sounds with Web Audio only after a user gesture and close audio on stop or unmount; this avoids external media dependencies and background playback.
 - Game state (question picks, points, total time) travels in validated route search params, and opponents are derived deterministically from the game seed; this keeps every screen consistent without storage.
+- Store only completed results in browser localStorage, validated by a browser-safe helper and deduplicated by game and totals; this provides device-only history without persisting active games or personal data.
+- Use manifest-only installability, with browser install prompts when available and manual instructions otherwise; this keeps previews free of app-shell service workers.
+- Pause the question timer and stop its audio during abort confirmation, excluding the pause from answer time; this allows canceling without a scoring penalty.

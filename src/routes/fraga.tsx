@@ -2,6 +2,7 @@ import { createFileRoute, useNavigate } from "@tanstack/react-router";
 import { useEffect, useRef, useState } from "react";
 import { Button } from "@/components/ui/button";
 import { QuizAudioButton } from "@/components/quiz-audio-button";
+import { AbortGame } from "@/components/abort-game";
 import { GAME_LENGTH, QUESTION_SECONDS, getQuestion, readGameSearch, type GameSearch } from "@/lib/quiz";
 import { playQuizSound } from "@/lib/quiz-audio";
 
@@ -34,19 +35,21 @@ function Fraga({ game }: { game: GameSearch }) {
   const answerMs = useRef(QUESTION_SECONDS * 1000);
   const [seconds, setSeconds] = useState(QUESTION_SECONDS);
   const [picked, setPicked] = useState<number | null>(null);
+  const [paused, setPaused] = useState(false);
+  const pausedAt = useRef<number | null>(null);
   const navigate = useNavigate();
 
   useEffect(() => {
-    if (picked === null && seconds > 0) return;
+    if (paused || (picked === null && seconds > 0)) return;
     const t = setTimeout(() => navigate({ to: "/reveal", search: picked === null ? { ...game, ms: answerMs.current } : { ...game, svar: picked, ms: answerMs.current } }), 1200);
     return () => clearTimeout(t);
-  }, [picked, seconds, navigate, game]);
+  }, [picked, seconds, navigate, game, paused]);
 
   useEffect(() => {
-    if (seconds <= 0 || picked !== null) return;
+    if (paused || seconds <= 0 || picked !== null) return;
     const t = setTimeout(() => setSeconds((s) => s - 1), 1000);
     return () => clearTimeout(t);
-  }, [seconds, picked]);
+  }, [seconds, picked, paused]);
 
   if (!question) return null;
 
@@ -59,12 +62,19 @@ function Fraga({ game }: { game: GameSearch }) {
             {q + 1} <span className="text-base text-muted-foreground">AV {GAME_LENGTH}</span>
           </p>
         </div>
+        <div className="flex items-center gap-2">
+        <AbortGame onPause={(value) => {
+          if (value) pausedAt.current = Date.now();
+          else if (pausedAt.current !== null) { startedAt.current += Date.now() - pausedAt.current; pausedAt.current = null; }
+          setPaused(value);
+        }} />
         <div className="flex h-16 w-16 items-center justify-center rounded-full border-4 border-accent-2 font-display text-2xl font-extrabold text-accent-2" aria-label={`${seconds} sekunder kvar`}>
           {seconds}
         </div>
+        </div>
       </div>
 
-      <QuizAudioButton sound={question.sound} large />
+      {paused ? <div className="mx-auto mt-10 h-40 w-40" /> : <QuizAudioButton sound={question.sound} large />}
 
       <ul className="relative mt-10 grid grid-cols-1 gap-3">
         {question.answers.map((a, i) => (

@@ -16,6 +16,7 @@ import { Route as LeaderboardRouteImport } from './routes/leaderboard'
 import { Route as LobbyRouteImport } from './routes/lobby'
 import { Route as RevealRouteImport } from './routes/reveal'
 import { Route as SlutresultatRouteImport } from './routes/slutresultat'
+import { Route as SpelhistorikRouteImport } from './routes/spelhistorik'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
@@ -52,6 +53,11 @@ const SlutresultatRoute = SlutresultatRouteImport.update({
   path: '/slutresultat',
   getParentRoute: () => rootRouteImport,
 } as any)
+const SpelhistorikRoute = SpelhistorikRouteImport.update({
+  id: '/spelhistorik',
+  path: '/spelhistorik',
+  getParentRoute: () => rootRouteImport,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
@@ -61,6 +67,7 @@ export interface FileRoutesByFullPath {
   '/lobby': typeof LobbyRoute
   '/reveal': typeof RevealRoute
   '/slutresultat': typeof SlutresultatRoute
+  '/spelhistorik': typeof SpelhistorikRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
@@ -70,6 +77,7 @@ export interface FileRoutesByTo {
   '/lobby': typeof LobbyRoute
   '/reveal': typeof RevealRoute
   '/slutresultat': typeof SlutresultatRoute
+  '/spelhistorik': typeof SpelhistorikRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
@@ -80,6 +88,7 @@ export interface FileRoutesById {
   '/lobby': typeof LobbyRoute
   '/reveal': typeof RevealRoute
   '/slutresultat': typeof SlutresultatRoute
+  '/spelhistorik': typeof SpelhistorikRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
@@ -91,6 +100,7 @@ export interface FileRouteTypes {
     | '/lobby'
     | '/reveal'
     | '/slutresultat'
+    | '/spelhistorik'
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
@@ -100,6 +110,7 @@ export interface FileRouteTypes {
     | '/lobby'
     | '/reveal'
     | '/slutresultat'
+    | '/spelhistorik'
   id:
     | '__root__'
     | '/'
@@ -109,6 +120,7 @@ export interface FileRouteTypes {
     | '/lobby'
     | '/reveal'
     | '/slutresultat'
+    | '/spelhistorik'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
@@ -119,6 +131,7 @@ export interface RootRouteChildren {
   LobbyRoute: typeof LobbyRoute
   RevealRoute: typeof RevealRoute
   SlutresultatRoute: typeof SlutresultatRoute
+  SpelhistorikRoute: typeof SpelhistorikRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -172,6 +185,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof SlutresultatRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/spelhistorik': {
+      id: '/spelhistorik'
+      path: '/spelhistorik'
+      fullPath: '/spelhistorik'
+      preLoaderRoute: typeof SpelhistorikRouteImport
+      parentRoute: typeof rootRouteImport
+    }
   }
 }
 
@@ -183,6 +203,7 @@ const rootRouteChildren: RootRouteChildren = {
   LobbyRoute: LobbyRoute,
   RevealRoute: RevealRoute,
   SlutresultatRoute: SlutresultatRoute,
+  SpelhistorikRoute: SpelhistorikRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)

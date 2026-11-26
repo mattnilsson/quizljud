@@ -1,5 +1,7 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { Button } from "@/components/ui/button";
+import { InstallApp } from "@/components/install-app";
+import { Dialog, DialogContent, DialogDescription, DialogTitle, DialogTrigger } from "@/components/ui/dialog";
 
 export const Route = createFileRoute("/")({
   head: () => ({
@@ -18,8 +20,6 @@ export const Route = createFileRoute("/")({
 function Index() {
   return (
     <main className="relative mx-auto flex min-h-[100dvh] max-w-md flex-col overflow-hidden px-6 pb-8 pt-14 font-sans">
-      <div aria-hidden className="pointer-events-none absolute -right-32 -top-32 h-96 w-96 rounded-full bg-primary/20 blur-3xl" />
-      <div aria-hidden className="pointer-events-none absolute -bottom-20 -left-32 h-80 w-80 rounded-full bg-accent-2/10 blur-3xl" />
 
       <div className="relative flex h-14 w-14 items-center justify-center rounded-2xl bg-secondary">
         <svg viewBox="0 0 24 24" className="h-7 w-7 text-primary" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" aria-hidden>
@@ -45,10 +45,13 @@ function Index() {
         </Button>
       </div>
 
+      <InstallApp />
       <nav className="relative mt-auto flex justify-between pt-12 text-xs font-bold uppercase tracking-[0.15em] text-muted-foreground">
-        <button type="button" className="py-3 uppercase">Skapa quiz</button>
-        <button type="button" className="py-3 uppercase">Mina quiz</button>
-        <button type="button" className="py-3 uppercase">Spelhistorik</button>
+        {["Skapa quiz", "Mina quiz"].map(title => <Dialog key={title}>
+          <DialogTrigger asChild><Button variant="ghost" className="h-12 px-1 text-[10px] uppercase text-muted-foreground">{title}</Button></DialogTrigger>
+          <DialogContent className="max-w-[calc(100%-2rem)] rounded-lg sm:max-w-md"><DialogTitle>{title}</DialogTitle><DialogDescription>Kommer senare. Just nu spelar du med den färdiga ljudbanken.</DialogDescription><Button asChild className="min-h-12"><Link to="/lobby">Starta ett spel</Link></Button></DialogContent>
+        </Dialog>)}
+        <Button asChild variant="ghost" className="h-12 px-1 text-[10px] uppercase text-muted-foreground"><Link to="/spelhistorik">Spelhistorik</Link></Button>
       </nav>
     </main>
   );

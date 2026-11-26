@@ -1,5 +1,6 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { Button } from "@/components/ui/button";
+import { SaveGameResult } from "@/components/save-game-result";
 import { GAME_LENGTH, formatPoints, getStandings, readGameSearch } from "@/lib/quiz";
 
 export const Route = createFileRoute("/slutresultat")({
@@ -20,7 +21,8 @@ export const Route = createFileRoute("/slutresultat")({
 function Slutresultat() {
   const { spel, ratt, poang, tid } = Route.useSearch();
   const standings = getStandings(spel, GAME_LENGTH - 1, "Du", poang);
-  const winner = standings[0]!;
+  const winner = standings[0];
+  if (!winner) return null;
   const avg = (tid / GAME_LENGTH / 1000).toFixed(1).replace(".", ",");
   return (
     <main className="mx-auto flex min-h-[100dvh] max-w-md flex-col px-5 pb-8 pt-9 font-sans sm:px-6 sm:pt-12">
@@ -61,11 +63,15 @@ function Slutresultat() {
       </dl>
 
       <nav aria-label="Efter spelet" className="mt-auto grid gap-3">
+        <SaveGameResult spel={spel} poang={poang} ratt={ratt} tid={tid} />
         <Button asChild className="h-16 w-full rounded-full font-display text-base font-extrabold uppercase shadow-glow active:scale-[0.98] motion-reduce:transition-none">
           <Link to="/lobby">Spela igen</Link>
         </Button>
         <Button asChild variant="outline" className="h-16 w-full rounded-full border-2 border-accent-2 bg-transparent font-display text-base font-extrabold uppercase text-accent-2 hover:bg-accent-2/10 hover:text-accent-2">
           <Link to="/">Nytt quiz</Link>
+        </Button>
+        <Button asChild variant="ghost" className="h-12 font-display text-xs font-semibold uppercase tracking-[0.1em] text-muted-foreground">
+          <Link to="/spelhistorik">Spelhistorik</Link>
         </Button>
         <Button asChild variant="ghost" className="h-12 font-display text-xs font-semibold uppercase tracking-[0.1em] text-muted-foreground">
           <Link to="/">Till startsidan</Link>
