@@ -4,3 +4,7 @@
 - [x] Startsidespaneler och bekräftat avbrytande av spel.
 - [x] Lokal spelhistorik och personbästa.
 - [x] 17 tester samt hel omgång, historik, avbrytande och mobil/större skärm kontrollerade.
+
+# Ljudmotor för riktiga ljudfiler
+- [x] Stöd för inspelningar i fråge- och svarsvyn med stopp, återuppspelning och befintlig syntes när fil saknas.
+- [x] 16 tester samt riktig WAV-uppspelning, stopp, naturligt slut, återuppspelning och nästa fråga på mobil/större skärm; inga nya djurinspelningar i detta steg.

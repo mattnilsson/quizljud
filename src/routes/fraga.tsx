@@ -74,7 +74,7 @@ function Fraga({ game }: { game: GameSearch }) {
         </div>
       </div>
 
-      {paused ? <div className="mx-auto mt-10 h-40 w-40" /> : <QuizAudioButton sound={question.sound} large />}
+      {paused ? <div className="mx-auto mt-10 h-40 w-40" /> : <QuizAudioButton sound={question.sound} audioSrc={question.audioSrc} large />}
 
       <ul className="relative mt-10 grid grid-cols-1 gap-3">
         {question.answers.map((a, i) => (

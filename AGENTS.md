@@ -32,7 +32,7 @@ use the editor.
 - Keep final results in a separate route reachable directly from the last reveal or via optional standings; this avoids forcing standings between questions.
 - Join-game validation lives in a browser-safe helper; the join page only opens the example lobby and passes the display name through optional search state, without implying multiplayer or persisting personal data.
 - Keep the local question bank and progression in a browser-safe helper, with question indices in validated route search state; no persistence is needed for the local quiz.
-- Synthesize quiz sounds with Web Audio only after a user gesture and close audio on stop or unmount; this avoids external media dependencies and background playback.
+- Question recordings use optional audioSrc URLs and browser-native Audio after a user gesture, releasing media on stop/end/unmount; missing URLs use Web Audio synthesis, but failed recordings never substitute misleading sounds.
 - Game state (question picks, points, total time) travels in validated route search params, and opponents are derived deterministically from the game seed; this keeps every screen consistent without storage.
 - Store only completed results in browser localStorage, validated by a browser-safe helper and deduplicated by game and totals; this provides device-only history without persisting active games or personal data.
 - Use manifest-only installability, with browser install prompts when available and manual instructions otherwise; this keeps previews free of app-shell service workers.

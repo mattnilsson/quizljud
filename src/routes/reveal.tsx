@@ -63,7 +63,7 @@ function Reveal() {
       </div>
 
       <div className="relative mt-auto grid gap-3 pt-8">
-        <QuizAudioButton key={q} sound={question.sound} />
+        <QuizAudioButton key={q} sound={question.sound} audioSrc={question.audioSrc} />
         <Button asChild className="h-16 rounded-3xl font-display text-base font-extrabold uppercase shadow-glow active:scale-[0.98]">
           {next === null ? <Link to="/slutresultat" search={{ spel, ratt: updated.ratt, poang: updated.poang, tid: updated.tid }}>Visa slutresultat</Link> : <Link to="/fraga" search={{ ...updated, q: next }}>Nästa fråga</Link>}
         </Button>

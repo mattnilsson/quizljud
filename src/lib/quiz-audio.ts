@@ -5,6 +5,51 @@ type Tools = {
   noise: (offset: number, duration: number, filterHz: number, volume?: number, filter?: BiquadFilterType) => void;
 };
 
+/** Play an actual recording when supplied, otherwise keep the existing synthesized sound.
+ * A broken recording is an error, not a substitute sound that could misidentify an animal.
+ * Browser media objects are created only inside this user-initiated call.
+ */
+export async function playQuestionSound(
+  sound: SoundKind,
+  audioSrc: string | undefined,
+  onEnded: () => void = () => {},
+  onError: () => void = () => {},
+): Promise<() => void> {
+  if (audioSrc === undefined) return playQuizSound(sound, onEnded);
+  if (!audioSrc.trim()) throw new Error("Missing recording URL");
+
+  const audio = new Audio(audioSrc);
+  let stopped = false;
+  const cleanup = () => {
+    audio.removeEventListener("ended", finish);
+    audio.removeEventListener("error", fail);
+    audio.pause();
+    audio.removeAttribute("src");
+    audio.load();
+  };
+  const finish = () => {
+    if (stopped) return;
+    stopped = true;
+    cleanup();
+    onEnded();
+  };
+  const fail = () => {
+    if (stopped) return;
+    finish();
+    onError();
+  };
+  audio.addEventListener("ended", finish);
+  audio.addEventListener("error", fail);
+  try {
+    await audio.play();
+    return finish;
+  } catch (error) {
+    stopped = true;
+    cleanup();
+    throw error;
+  }
+}
+
 // Each sound returns its length in seconds.
 const SOUNDS: Record<SoundKind | "correct" | "wrong", (t: Tools) => number> = {
   doorbell: ({ tone }) => { tone(0, 1.2, 660); tone(0, 1.2, 1320, "sine", 0.06); tone(0.65, 1.8, 523); tone(0.65, 1.8, 1046, "sine", 0.06); return 2.5; },

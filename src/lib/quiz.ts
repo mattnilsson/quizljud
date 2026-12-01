@@ -28,7 +28,7 @@ const BANK_ROWS: BankRow[] = [
   ["smoke", "Brandvarnare", "Väckarklocka", "Mikrovågsugn", "Upptagetton"],
 ];
 
-export type Question = { sound: SoundKind; answers: string[]; correct: number };
+export type Question = { sound: SoundKind; audioSrc?: string; answers: string[]; correct: number };
 
 // The correct answer's position rotates so it is not always "A".
 export const QUESTION_BANK: readonly Question[] = BANK_ROWS.map(([sound, right, ...wrong], i) => {

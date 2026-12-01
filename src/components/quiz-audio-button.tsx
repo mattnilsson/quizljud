@@ -1,10 +1,10 @@
 import { useEffect, useRef, useState } from "react";
 import { Play, Square } from "lucide-react";
 import { Button } from "@/components/ui/button";
-import { playQuizSound } from "@/lib/quiz-audio";
+import { playQuestionSound } from "@/lib/quiz-audio";
 import type { SoundKind } from "@/lib/quiz";
 
-export function QuizAudioButton({ sound, large = false }: { sound: SoundKind; large?: boolean }) {
+export function QuizAudioButton({ sound, audioSrc, large = false }: { sound: SoundKind; audioSrc?: string | undefined; large?: boolean }) {
   const [playing, setPlaying] = useState(false);
   const [error, setError] = useState(false);
   const stop = useRef<(() => void) | null>(null);
@@ -13,7 +13,7 @@ export function QuizAudioButton({ sound, large = false }: { sound: SoundKind; la
   useEffect(() => () => {
     request.current += 1;
     stop.current?.();
-  }, [sound]);
+  }, [sound, audioSrc]);
 
   async function toggle() {
     if (playing) {
@@ -27,8 +27,10 @@ export function QuizAudioButton({ sound, large = false }: { sound: SoundKind; la
     setError(false);
     setPlaying(true);
     try {
-      const cancel = await playQuizSound(sound, () => {
+      const cancel = await playQuestionSound(sound, audioSrc, () => {
         if (request.current === id) { setPlaying(false); stop.current = null; }
+      }, () => {
+        if (request.current === id) setError(true);
       });
       if (request.current !== id) cancel();
       else stop.current = cancel;
