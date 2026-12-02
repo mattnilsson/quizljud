@@ -37,3 +37,4 @@ use the editor.
 - Store only completed results in browser localStorage, validated by a browser-safe helper and deduplicated by game and totals; this provides device-only history without persisting active games or personal data.
 - Use manifest-only installability, with browser install prompts when available and manual instructions otherwise; this keeps previews free of app-shell service workers.
 - Pause the question timer and stop its audio during abort confirmation, excluding the pause from answer time; this allows canceling without a scoring penalty.
+- Bird recordings live as lovable-assets pointers in src/assets/audio (7 s mono MP3 from Wikimedia Commons: Koltrast CC BY 4.0 Diana Tudor; Kattuggla CC BY-SA 4.0 Alvaro Ortiz Troncoso XC497317; Gök CC BY-SA 4.0 Benoît Van Hecke XC554785; Bofink CC BY 3.0 Amada44); attribution must stay recorded.

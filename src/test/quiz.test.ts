@@ -2,9 +2,10 @@ import { describe, expect, it } from "vitest";
 import { GAME_LENGTH, QUESTION_BANK, QUESTION_SECONDS, getAnswerPoints, getNextQuestion, getStandings, newGame, parseGame, readAnswer, readGameSearch, speedPoints } from "@/lib/quiz";
 
 describe("Ljudquiz", () => {
-  it("har 20 olika ljud med fyra svar var", () => {
-    expect(QUESTION_BANK).toHaveLength(20);
-    expect(new Set(QUESTION_BANK.map(q => q.sound)).size).toBe(20);
+  it("har 24 olika ljud (varav 4 fågelinspelningar) med fyra svar var", () => {
+    expect(QUESTION_BANK).toHaveLength(24);
+    expect(new Set(QUESTION_BANK.map(q => q.answers[q.correct])).size).toBe(24);
+    expect(QUESTION_BANK.filter(q => q.audioSrc).length).toBe(4);
     for (const q of QUESTION_BANK) { expect(q.answers).toHaveLength(4); expect(new Set(q.answers).size).toBe(4); }
   });
   it("en omgång är 10 unika frågor ur banken", () => {

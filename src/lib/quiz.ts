@@ -1,3 +1,8 @@
+import koltrast from "@/assets/audio/koltrast.mp3.asset.json";
+import kattuggla from "@/assets/audio/kattuggla.mp3.asset.json";
+import gok from "@/assets/audio/gok.mp3.asset.json";
+import bofink from "@/assets/audio/bofink.mp3.asset.json";
+
 // Browser-safe quiz rules: question bank, game seed, speed scoring and opponents.
 export type SoundKind =
   | "doorbell" | "busy" | "alarm" | "microwave" | "siren" | "heartbeat" | "clock" | "thunder"
@@ -31,12 +36,27 @@ const BANK_ROWS: BankRow[] = [
 export type Question = { sound: SoundKind; audioSrc?: string; answers: string[]; correct: number };
 
 // The correct answer's position rotates so it is not always "A".
-export const QUESTION_BANK: readonly Question[] = BANK_ROWS.map(([sound, right, ...wrong], i) => {
+const SYNTH_QUESTIONS: Question[] = BANK_ROWS.map(([sound, right, ...wrong], i) => {
   const correct = (i * 3 + 1) % 4;
   const answers = [...wrong];
   answers.splice(correct, 0, right);
   return { sound, answers, correct };
 });
+
+// Real field recordings from Wikimedia Commons (CC BY / CC BY-SA, see AGENTS.md); `sound` is unused when audioSrc is set.
+const BIRD_ROWS: [string, string, string, string, string][] = [
+  [koltrast.url, "Koltrast", "Taltrast", "Rödhake", "Björktrast"],
+  [kattuggla.url, "Kattuggla", "Hornuggla", "Berguv", "Pärluggla"],
+  [gok.url, "Gök", "Turturduva", "Ringduva", "Härfågel"],
+  [bofink.url, "Bofink", "Grönfink", "Bergfink", "Gulsparv"],
+];
+const BIRD_QUESTIONS: Question[] = BIRD_ROWS.map(([audioSrc, right, ...wrong], i) => {
+  const correct = (i * 3 + 2) % 4;
+  const answers = [...wrong];
+  answers.splice(correct, 0, right);
+  return { sound: "whistle", audioSrc, answers, correct };
+});
+export const QUESTION_BANK: readonly Question[] = [...SYNTH_QUESTIONS, ...BIRD_QUESTIONS];
 
 export const GAME_LENGTH = 10;
 export const QUESTION_SECONDS = 12;
