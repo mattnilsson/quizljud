@@ -9,6 +9,8 @@ export type SoundKind =
   | "rain" | "sos" | "phone" | "horn" | "sonar" | "dial" | "piano" | "drum" | "whistle"
   | "laser" | "wind" | "smoke";
 
+export type Question = { sound: SoundKind; audioSrc?: string; answers: string[]; correct: number };
+
 // Real field recordings from Wikimedia Commons (CC BY / CC BY-SA, see AGENTS.md); `sound` is unused when audioSrc is set.
 const BIRD_ROWS: [string, string, string, string, string][] = [
   [koltrast.url, "Koltrast", "Taltrast", "Rödhake", "Björktrast"],
