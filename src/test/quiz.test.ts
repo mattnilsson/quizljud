@@ -2,24 +2,24 @@ import { describe, expect, it } from "vitest";
 import { GAME_LENGTH, QUESTION_BANK, QUESTION_SECONDS, getAnswerPoints, getNextQuestion, getStandings, newGame, parseGame, readAnswer, readGameSearch, speedPoints } from "@/lib/quiz";
 
 describe("Ljudquiz", () => {
-  it("har 24 olika ljud (varav 4 fågelinspelningar) med fyra svar var", () => {
-    expect(QUESTION_BANK).toHaveLength(24);
-    expect(new Set(QUESTION_BANK.map(q => q.answers[q.correct])).size).toBe(24);
+  it("har bara riktiga inspelningar (4 fåglar) med fyra svar var", () => {
+    expect(QUESTION_BANK).toHaveLength(4);
+    expect(new Set(QUESTION_BANK.map(q => q.answers[q.correct])).size).toBe(4);
     expect(QUESTION_BANK.filter(q => q.audioSrc).length).toBe(4);
     for (const q of QUESTION_BANK) { expect(q.answers).toHaveLength(4); expect(new Set(q.answers).size).toBe(4); }
   });
-  it("en omgång är 10 unika frågor ur banken", () => {
+  it("en omgång är 4 unika frågor ur banken", () => {
     const ids = parseGame(newGame());
-    expect(ids).toHaveLength(10);
-    expect(new Set(ids).size).toBe(10);
+    expect(ids).toHaveLength(4);
+    expect(new Set(ids).size).toBe(4);
   });
-  it("ogiltig omgång faller tillbaka till frågorna 0–9", () => {
-    expect(parseGame("1.1.2")).toEqual([0, 1, 2, 3, 4, 5, 6, 7, 8, 9]);
+  it("ogiltig omgång faller tillbaka till frågorna 0–3", () => {
+    expect(parseGame("1.1.2")).toEqual([0, 1, 2, 3]);
   });
-  it("tar slut efter fråga 10", () => {
-    expect(getNextQuestion(8)).toBe(9);
-    expect(getNextQuestion(9)).toBeNull();
-    expect(GAME_LENGTH).toBe(10);
+  it("tar slut efter fråga 4", () => {
+    expect(getNextQuestion(2)).toBe(3);
+    expect(getNextQuestion(3)).toBeNull();
+    expect(GAME_LENGTH).toBe(4);
   });
   it("snabbhetspoäng: 1000 direkt, 750 vid halva tiden, 500 vid 12 s", () => {
     expect(QUESTION_SECONDS).toBe(12);
@@ -41,8 +41,8 @@ describe("Ljudquiz", () => {
   });
   it("motståndarnas poäng är samma för samma omgång och sorteras", () => {
     const spel = newGame();
-    const a = getStandings(spel, 9, "Du", 5000);
-    expect(getStandings(spel, 9, "Du", 5000)).toEqual(a);
+    const a = getStandings(spel, 3, "Du", 5000);
+    expect(getStandings(spel, 3, "Du", 5000)).toEqual(a);
     expect(a).toHaveLength(4);
     for (let i = 1; i < a.length; i++) expect(a[i - 1]!.points).toBeGreaterThanOrEqual(a[i]!.points);
   });

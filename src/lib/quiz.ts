@@ -9,40 +9,6 @@ export type SoundKind =
   | "rain" | "sos" | "phone" | "horn" | "sonar" | "dial" | "piano" | "drum" | "whistle"
   | "laser" | "wind" | "smoke";
 
-type BankRow = [SoundKind, string, string, string, string];
-const BANK_ROWS: BankRow[] = [
-  ["doorbell", "Dörrklocka", "Väckarklocka", "Telefon", "Mikrovågsugn"],
-  ["busy", "Upptagetton", "Brandvarnare", "Dörrklocka", "Kopplingston"],
-  ["alarm", "Väckarklocka", "Mikrovågsugn", "Brandvarnare", "Biltuta"],
-  ["microwave", "Mikrovågsugn", "Upptagetton", "Diskmaskin", "Dörrklocka"],
-  ["siren", "Ambulanssiren", "Visselpipa", "Laserpistol", "Biltuta"],
-  ["heartbeat", "Hjärtslag", "Trumkomp", "Tickande klocka", "Fotsteg"],
-  ["clock", "Tickande klocka", "Hjärtslag", "Morsekod", "Droppande kran"],
-  ["thunder", "Åska", "Vind", "Regn", "Fyrverkeri"],
-  ["rain", "Regn", "Vind", "Stekpanna", "Åska"],
-  ["sos", "Morsekod (SOS)", "Upptagetton", "Väckarklocka", "Ubåtsekolod"],
-  ["phone", "Telefonsignal", "Dörrklocka", "Väckarklocka", "Mejlnotis"],
-  ["horn", "Biltuta", "Ambulanssiren", "Fartygstuta", "Visselpipa"],
-  ["sonar", "Ubåtsekolod", "Laserpistol", "Mejlnotis", "Dörrklocka"],
-  ["dial", "Kopplingston", "Upptagetton", "Mikrovågsugn", "Brandvarnare"],
-  ["piano", "Pianoskala", "Dörrklocka", "Spelautomat", "Xylofon"],
-  ["drum", "Trumkomp", "Hjärtslag", "Fotsteg", "Tickande klocka"],
-  ["whistle", "Visselpipa", "Ambulanssiren", "Fågelsång", "Tekokare"],
-  ["laser", "Laserpistol", "Ubåtsekolod", "Ambulanssiren", "Spelautomat"],
-  ["wind", "Vind", "Regn", "Åska", "Dammsugare"],
-  ["smoke", "Brandvarnare", "Väckarklocka", "Mikrovågsugn", "Upptagetton"],
-];
-
-export type Question = { sound: SoundKind; audioSrc?: string; answers: string[]; correct: number };
-
-// The correct answer's position rotates so it is not always "A".
-const SYNTH_QUESTIONS: Question[] = BANK_ROWS.map(([sound, right, ...wrong], i) => {
-  const correct = (i * 3 + 1) % 4;
-  const answers = [...wrong];
-  answers.splice(correct, 0, right);
-  return { sound, answers, correct };
-});
-
 // Real field recordings from Wikimedia Commons (CC BY / CC BY-SA, see AGENTS.md); `sound` is unused when audioSrc is set.
 const BIRD_ROWS: [string, string, string, string, string][] = [
   [koltrast.url, "Koltrast", "Taltrast", "Rödhake", "Björktrast"],
@@ -56,9 +22,9 @@ const BIRD_QUESTIONS: Question[] = BIRD_ROWS.map(([audioSrc, right, ...wrong], i
   answers.splice(correct, 0, right);
   return { sound: "whistle", audioSrc, answers, correct };
 });
-export const QUESTION_BANK: readonly Question[] = [...SYNTH_QUESTIONS, ...BIRD_QUESTIONS];
+export const QUESTION_BANK: readonly Question[] = BIRD_QUESTIONS;
 
-export const GAME_LENGTH = 10;
+export const GAME_LENGTH = 4;
 export const QUESTION_SECONDS = 12;
 export const MAX_POINTS = 1000;
 export const MIN_POINTS = 500;

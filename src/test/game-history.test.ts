@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
 import { addResult, parseHistory } from "@/lib/game-history";
 
-const first = { id: "game-1", date: "2026-11-26T07:00:00.000Z", points: 5000, correct: 7, time: 42000 };
+const first = { id: "game-1", date: "2026-11-26T07:00:00.000Z", points: 3000, correct: 3, time: 20000 };
 
 describe("Lokal spelhistorik", () => {
   it("sparar poäng, rätt och svarstid för en avslutad omgång", () => {
