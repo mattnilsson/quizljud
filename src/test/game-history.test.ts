@@ -10,9 +10,9 @@ describe("Lokal spelhistorik", () => {
   });
   it("markerar bara ett högre poängresultat som nytt personbästa", () => {
     const history = addResult([], first).history;
-    expect(addResult(history, { ...first, id: "higher", points: 5001 }).result.personalBest).toBe(true);
+    expect(addResult(history, { ...first, id: "higher", points: 3001 }).result.personalBest).toBe(true);
     expect(addResult(history, { ...first, id: "equal" }).result.personalBest).toBe(false);
-    expect(addResult(history, { ...first, id: "lower", points: 4999 }).result.personalBest).toBe(false);
+    expect(addResult(history, { ...first, id: "lower", points: 2999 }).result.personalBest).toBe(false);
   });
   it("skapar inte dubbla resultat vid omladdning", () => {
     const history = addResult([], first).history;
@@ -21,7 +21,7 @@ describe("Lokal spelhistorik", () => {
   it("hanterar tomma och trasiga sparade värden", () => {
     expect(parseHistory(null)).toEqual([]);
     expect(parseHistory("broken")).toEqual([]);
-    expect(parseHistory(JSON.stringify([{ ...first, personalBest: true, points: 10001 }]))).toEqual([]);
-    expect(parseHistory(JSON.stringify([{ ...first, personalBest: true, correct: 11 }]))).toEqual([]);
+    expect(parseHistory(JSON.stringify([{ ...first, personalBest: true, points: 4001 }]))).toEqual([]);
+    expect(parseHistory(JSON.stringify([{ ...first, personalBest: true, correct: 5 }]))).toEqual([]);
   });
 });
