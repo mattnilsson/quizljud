@@ -8,3 +8,6 @@
 # Ljudmotor för riktiga ljudfiler
 - [x] Stöd för inspelningar i fråge- och svarsvyn med stopp, återuppspelning och befintlig syntes när fil saknas.
 - [x] 16 tester samt riktig WAV-uppspelning, stopp, naturligt slut, återuppspelning och nästa fråga på mobil/större skärm; inga nya djurinspelningar i detta steg.
+
+# Fler riktiga fågelläten
+- [x] Sex nya fältinspelningar (talgoxe, kråka, skata, gräsand, trana, gröngöling) och omgång på 10 frågor.

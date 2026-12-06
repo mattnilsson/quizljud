@@ -2,6 +2,12 @@ import koltrast from "@/assets/audio/koltrast.mp3.asset.json";
 import kattuggla from "@/assets/audio/kattuggla.mp3.asset.json";
 import gok from "@/assets/audio/gok.mp3.asset.json";
 import bofink from "@/assets/audio/bofink.mp3.asset.json";
+import talgoxe from "@/assets/audio/talgoxe.mp3.asset.json";
+import kraka from "@/assets/audio/kraka.mp3.asset.json";
+import skata from "@/assets/audio/skata.mp3.asset.json";
+import grasand from "@/assets/audio/grasand.mp3.asset.json";
+import trana from "@/assets/audio/trana.mp3.asset.json";
+import grangoling from "@/assets/audio/grangoling.mp3.asset.json";
 
 // Browser-safe quiz rules: question bank, game seed, speed scoring and opponents.
 export type SoundKind =
@@ -17,6 +23,12 @@ const BIRD_ROWS: [string, string, string, string, string][] = [
   [kattuggla.url, "Kattuggla", "Hornuggla", "Berguv", "Pärluggla"],
   [gok.url, "Gök", "Turturduva", "Ringduva", "Härfågel"],
   [bofink.url, "Bofink", "Grönfink", "Bergfink", "Gulsparv"],
+  [talgoxe.url, "Talgoxe", "Svartmes", "Tallbit", "Pilfink"],
+  [kraka.url, "Kråka", "Korp", "Råka", "Kråkfågel"],
+  [skata.url, "Skata", "Nötskrika", "Domherre", "Tufot"],
+  [grasand.url, "Gräsand", "Bläsand", "Kricka", "Vigg"],
+  [trana.url, "Trana", "Krontrana", "Rapphöna", "Sandtran"],
+  [grangoling.url, "Gröngöling", "Spillkråka", "Stort hackspett", "Mellanspett"],
 ];
 const BIRD_QUESTIONS: Question[] = BIRD_ROWS.map(([audioSrc, right, ...wrong], i) => {
   const correct = (i * 3 + 2) % 4;
@@ -26,7 +38,7 @@ const BIRD_QUESTIONS: Question[] = BIRD_ROWS.map(([audioSrc, right, ...wrong], i
 });
 export const QUESTION_BANK: readonly Question[] = BIRD_QUESTIONS;
 
-export const GAME_LENGTH = 4;
+export const GAME_LENGTH = 10;
 export const QUESTION_SECONDS = 12;
 export const MAX_POINTS = 1000;
 export const MIN_POINTS = 500;

@@ -21,7 +21,7 @@ describe("Lokal spelhistorik", () => {
   it("hanterar tomma och trasiga sparade värden", () => {
     expect(parseHistory(null)).toEqual([]);
     expect(parseHistory("broken")).toEqual([]);
-    expect(parseHistory(JSON.stringify([{ ...first, personalBest: true, points: 4001 }]))).toEqual([]);
-    expect(parseHistory(JSON.stringify([{ ...first, personalBest: true, correct: 5 }]))).toEqual([]);
+    expect(parseHistory(JSON.stringify([{ ...first, personalBest: true, points: 10001 }]))).toEqual([]);
+    expect(parseHistory(JSON.stringify([{ ...first, personalBest: true, correct: 11 }]))).toEqual([]);
   });
 });
