@@ -50,3 +50,15 @@ describe("Ljudquiz", () => {
     for (let i = 1; i < a.length; i++) expect(a[i - 1]!.points).toBeGreaterThanOrEqual(a[i]!.points);
   });
 });
+
+import { getRoundSummary as summary, readGameSearch as readSearch } from "@/lib/quiz";
+describe("round summary", () => {
+  it("marks each question right or wrong from facit", () => {
+    const items = summary("0.1.2", "10");
+    expect(items.slice(0, 3).map((i) => i.right)).toEqual([true, false, null]);
+  });
+  it("drops an invalid facit", () => {
+    expect(readSearch({ facit: "12" }).facit).toBeUndefined();
+    expect(readSearch({ facit: "101" }).facit).toBe("101");
+  });
+});

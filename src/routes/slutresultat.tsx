@@ -1,10 +1,10 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { Button } from "@/components/ui/button";
 import { SaveGameResult } from "@/components/save-game-result";
-import { GAME_LENGTH, formatPoints, getStandings, readGameSearch } from "@/lib/quiz";
+import { GAME_LENGTH, formatPoints, getRoundSummary, getStandings, readGameSearch } from "@/lib/quiz";
 
 export const Route = createFileRoute("/slutresultat")({
-  validateSearch: (s: Record<string, unknown>) => { const { spel, ratt, poang, tid } = readGameSearch(s); return { spel, ratt, poang, tid }; },
+  validateSearch: (s: Record<string, unknown>) => { const { spel, ratt, poang, tid, facit } = readGameSearch(s); return { spel, ratt, poang, tid, ...(facit ? { facit } : {}) }; },
   head: () => ({
     meta: [
       { title: "Slutresultat – Vad hör du?" },
@@ -19,7 +19,8 @@ export const Route = createFileRoute("/slutresultat")({
 });
 
 function Slutresultat() {
-  const { spel, ratt, poang, tid } = Route.useSearch();
+  const { spel, ratt, poang, tid, facit } = Route.useSearch();
+  const summary = getRoundSummary(spel, facit);
   const standings = getStandings(spel, GAME_LENGTH - 1, "Du", poang);
   const winner = standings[0];
   if (!winner) return null;
@@ -61,6 +62,19 @@ function Slutresultat() {
           <dd className="mt-2 whitespace-nowrap font-display text-lg font-extrabold">{avg} s</dd>
         </div>
       </dl>
+
+      <section aria-labelledby="omgangen" className="mb-6">
+        <h2 id="omgangen" className="font-display text-xs font-semibold uppercase tracking-[0.15em] text-muted-foreground">Omgångens läten</h2>
+        <ol className="mt-3 grid gap-2">
+          {summary.map((item, i) => (
+            <li key={i} className="grid min-h-11 grid-cols-[1.5rem_minmax(0,1fr)_auto] items-center gap-2 rounded-2xl border border-border bg-ranking-row px-3 py-2">
+              <span className="text-center font-display text-xs font-extrabold text-muted-foreground">{i + 1}</span>
+              <span className="min-w-0 truncate text-sm font-bold">{item.answer}</span>
+              {item.right === null ? <span className="text-xs text-muted-foreground">–</span> : <span aria-label={item.right ? "Rätt" : "Fel"} className={`font-display text-base font-extrabold ${item.right ? "text-accent-2" : "text-destructive"}`}>{item.right ? "✓" : "✗"}</span>}
+            </li>
+          ))}
+        </ol>
+      </section>
 
       <nav aria-label="Efter spelet" className="mt-auto grid gap-3">
         <SaveGameResult spel={spel} poang={poang} ratt={ratt} tid={tid} />

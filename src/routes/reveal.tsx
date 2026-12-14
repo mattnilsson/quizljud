@@ -25,13 +25,13 @@ export const Route = createFileRoute("/reveal")({
 const LETTERS = ["A", "B", "C", "D"];
 
 function Reveal() {
-  const { spel, q, ratt, poang, tid, svar, ms } = Route.useSearch();
+  const { spel, q, ratt, poang, tid, svar, ms, facit } = Route.useSearch();
   const question = getQuestion(spel, q);
   if (!question) return null;
   const right = svar === question.correct;
   const points = getAnswerPoints(question, svar, ms);
   const next = getNextQuestion(q);
-  const updated = { spel, q, ratt: ratt + (right ? 1 : 0), poang: poang + points, tid: tid + ms };
+  const updated = { spel, q, ratt: ratt + (right ? 1 : 0), poang: poang + points, tid: tid + ms, facit: (facit ?? "") + (right ? "1" : "0") };
   return (
     <main className="relative mx-auto flex min-h-[100dvh] max-w-md flex-col overflow-hidden px-6 pb-8 pt-12 font-sans">
       <span className="relative text-sm font-bold uppercase tracking-[0.3em] text-muted-foreground">Fråga {q + 1} av {GAME_LENGTH}</span>
@@ -65,7 +65,7 @@ function Reveal() {
       <div className="relative mt-auto grid gap-3 pt-8">
         <QuizAudioButton key={q} sound={question.sound} audioSrc={question.audioSrc} />
         <Button asChild className="h-16 rounded-3xl font-display text-base font-extrabold uppercase shadow-glow active:scale-[0.98]">
-          {next === null ? <Link to="/slutresultat" search={{ spel, ratt: updated.ratt, poang: updated.poang, tid: updated.tid }}>Visa slutresultat</Link> : <Link to="/fraga" search={{ ...updated, q: next }}>Nästa fråga</Link>}
+          {next === null ? <Link to="/slutresultat" search={{ spel, ratt: updated.ratt, poang: updated.poang, tid: updated.tid, facit: updated.facit }}>Visa slutresultat</Link> : <Link to="/fraga" search={{ ...updated, q: next }}>Nästa fråga</Link>}
         </Button>
         <Button asChild variant="ghost" className="h-12 font-display text-sm font-semibold text-accent-2">
           <Link to="/leaderboard" search={{ ...updated, senast: points }}>Visa ställningen</Link>

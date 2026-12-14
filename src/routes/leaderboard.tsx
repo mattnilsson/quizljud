@@ -21,7 +21,7 @@ export const Route = createFileRoute("/leaderboard")({
 });
 
 function Leaderboard() {
-  const { spel, q, ratt, poang, tid, senast } = Route.useSearch();
+  const { spel, q, ratt, poang, tid, senast, facit } = Route.useSearch();
   const next = getNextQuestion(q);
   const standings = getStandings(spel, q, "Du", poang);
   const before = getStandings(spel, q - 1, "Du", Math.max(poang - senast, 0));
@@ -66,7 +66,7 @@ function Leaderboard() {
 
       <div className="mt-auto grid gap-3 pt-10">
         <Button asChild className="h-[68px] w-full rounded-full font-display text-base font-extrabold uppercase shadow-glow active:scale-[0.98] motion-reduce:transition-none">
-          {next === null ? <Link to="/slutresultat" search={{ spel, ratt, poang, tid }}>Visa slutresultat</Link> : <Link to="/fraga" search={{ spel, q: next, ratt, poang, tid }}>Nästa fråga</Link>}
+          {next === null ? <Link to="/slutresultat" search={{ spel, ratt, poang, tid, facit }}>Visa slutresultat</Link> : <Link to="/fraga" search={{ spel, q: next, ratt, poang, tid, facit }}>Nästa fråga</Link>}
         </Button>
       </div>
     </main>

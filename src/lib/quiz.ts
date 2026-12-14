@@ -65,7 +65,7 @@ export function getQuestion(spel: string, q: number): Question | undefined {
   return id === undefined ? undefined : QUESTION_BANK[id];
 }
 
-export type GameSearch = { spel: string; q: number; ratt: number; poang: number; tid: number };
+export type GameSearch = { spel: string; q: number; ratt: number; poang: number; tid: number; facit?: string };
 
 function int(value: unknown, max: number): number {
   const n = Number(value);
@@ -79,7 +79,26 @@ export function readGameSearch(search: Record<string, unknown>): GameSearch {
     ratt: int(search["ratt"], GAME_LENGTH),
     poang: int(search["poang"], GAME_LENGTH * MAX_POINTS),
     tid: int(search["tid"], GAME_LENGTH * QUESTION_SECONDS * 1000),
+    ...readFacit(search["facit"]),
   };
+}
+
+/** Per-question results as "1"/"0" characters, in question order. */
+function readFacit(value: unknown): { facit?: string } {
+  const text = typeof value === "number" ? String(value) : value;
+  return typeof text === "string" && new RegExp(`^[01]{1,${GAME_LENGTH}}$`).test(text) ? { facit: text } : {};
+}
+
+export type RoundItem = { answer: string; right: boolean | null };
+
+/** The round's correct answers with whether the player got each right (null when unknown). */
+export function getRoundSummary(spel: string, facit: string | undefined): RoundItem[] {
+  return parseGame(spel).flatMap((id, i) => {
+    const question = QUESTION_BANK[id];
+    if (!question) return [];
+    const mark = facit?.[i];
+    return [{ answer: question.answers[question.correct] ?? "", right: mark === undefined ? null : mark === "1" }];
+  });
 }
 
 export function readAnswer(search: Record<string, unknown>): number | undefined {
